@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rates-desk-copilot"
+version = "0.1.0"
+description = "Rates desk copilot: SOFR OIS curve bootstrapping, bond pricing, DV01 and curve-shift scenarios as tools; answers must quote tool numbers and name the worst scenario; no extrapolation past the curve, no trading; desk head approves."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Manoj" }]
+keywords = ["sofr", "yield-curve", "bootstrapping", "bond-pricing", "dv01", "fixed-income", "ai-agent", "claude", "human-in-the-loop"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["pydantic>=2.6", "typer>=0.12", "rich>=13.7"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.16"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5"]
+
+[project.scripts]
+rates = "rates.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/manoj652/rates-desk-copilot"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rates"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008", "SIM108"]
